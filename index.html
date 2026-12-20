@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellibone Wears demo</title>
+<meta name="claude:search" content="A demo online store for Bellibone Wears, a ladies' dress shop, with home, shop, reviews, cart and account pages. Shoppers watch short looping videos of each dress, scroll rows sideways, filter by size, add to cart and fill a delivery or pickup order form. Soft pink and rose-red feminine boutique look with elegant serif headings, a menu drawer and a bottom tab bar, plus WhatsApp customer review screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8fa,#1a0a0f);--card:light-dark(#ffffff,#24101a);--blush:light-dark(#ffe8ee,#2e1320);--ink:light-dark(#3a1420,#fbe9ee);--mut:light-dark(#8a6570,#d4aab6);--line:light-dark(#f6d6df,#43202d);--rose:#e8476a;--rosed:light-dark(#c92f53,#ff7d98);--pink:#f7a8bc;--soft:#ffd3de}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+@media(min-width:900px){body{padding-bottom:0}}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+[data-page]{display:none}[data-page].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--soft);color:#6b1630;text-align:center;font-size:13px;font-weight:600;padding:6px 16px}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);display:grid;place-items:center;position:relative;color:var(--ink);text-decoration:none}
+.ib svg{width:22px;height:22px}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--rose);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
+.brand b{font:700 clamp(20px,2.6vw,26px)/1 "Cormorant Garamond",serif;color:var(--rosed)}
+.links{display:none;gap:26px;margin-right:16px}
+.links a{text-decoration:none;font-weight:500;font-size:15px}
+.links a[aria-current=page]{color:var(--rosed);font-weight:700}
+@media(min-width:900px){.links{display:flex}}
+.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
+</style>
+<div class="demo">Demo preview — real stock from Bellibone Wears; ordering is not live yet</div>
+<header class="top">
+  <div class="bar">
+    <button class="ib" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a class="brand" href="#home" aria-label="Bellibone Wears home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="none" stroke="#e8476a" stroke-width="2"/><path d="M12 6l3 4 5-5 5 5 3-4v6H12z" fill="#e8476a"/><text x="20" y="28" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" fill="#e8476a">BW</text></svg>
+      <b>Bellibone Wears</b>
+    </a>
+    <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#account">Account</a></nav>
+    <a class="ib" href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="count">0</span></a>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main data-page="home">
+<style>
+.hero{position:relative;overflow:hidden;background:var(--blush)}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,6.4vw,80px);color:var(--ink)}
+.hero h1 i{color:var(--rose);font-style:italic}
+.hero p{font-size:clamp(16px,1.5vw,18px);color:var(--mut);max-width:30em;margin:16px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font-size:16px}
+.btn.rose{background:linear-gradient(135deg,#f06b8a,#e03a5f);color:#fff;box-shadow:0 10px 26px rgba(232,71,106,.3)}
+.btn.line{border:1.5px solid var(--rose);color:var(--rosed);background:transparent}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:30px;color:var(--mut);font-size:14px}
+.stats b{display:block;font:600 32px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.hv{position:relative;justify-self:center;width:min(100%,400px)}
+.hv video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;display:block;box-shadow:0 30px 60px rgba(201,47,83,.25);border:6px solid #fff}
+.tagf{position:absolute;background:#fff;color:#3a1420;border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(201,47,83,.2);font-size:13px;font-weight:600}
+.tagf b{display:block;font:700 22px/1 "Cormorant Garamond",serif;color:#e8476a}
+.t1{left:-14px;bottom:18%}.t2{right:-10px;top:14%}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hv{width:min(82%,340px)}.t1{left:-8px}.t2{right:-6px}}
+.marq{background:linear-gradient(90deg,#f06b8a,#e03a5f);color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:15px;padding:12px 0}
+.marq div{display:inline-block;animation:mq 34s linear infinite}
+.marq span{margin:0 20px}.marq span::before{content:"✿";margin-right:20px;opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Pretty dresses, <i>picked for you</i></h1>
+      <p>Watch every dress move before you buy. Pick your size, add to cart, and get it delivered or pick it up.</p>
+      <div class="cta"><a class="btn rose" href="#shop">Shop all dresses</a><a class="btn line" href="#reviews">See reviews</a></div>
+      <div class="stats"><div><b class="stN">22</b>dresses in stock</div><div><b class="stP">₦2,000</b>prices from</div><div><b>6 – 20</b>sizes</div></div>
+    </div>
+    <div class="hv">
+      <video id="heroVid" src="media/1002268849.mp4" poster="media/1002268849.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="tagf t1"><b class="stP">₦2,000</b>dresses from</div>
+      <div class="tagf t2"><b>New in</b>this week</div>
+    </div>
+  </div>
+</section>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.rowhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.rowhead h2{font-size:clamp(32px,4vw,48px)}
+.rowhead p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.see{flex:none;color:var(--rosed);font-weight:700;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.see::after{content:"→"}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 clamp(200px,24vw,270px);scroll-snap-align:start}
+.card{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#3a1420;color:#fff;cursor:pointer;isolation:isolate;box-shadow:0 10px 26px rgba(201,47,83,.14);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(70,12,30,.9) 0%,rgba(70,12,30,.45) 30%,transparent 55%)}
+.code{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:#c92f53;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.flip{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:32px;padding:0 11px;font-size:12px;font-weight:600;display:flex;align-items:center}
+.meta{position:absolute;left:0;right:0;bottom:0;padding:12px}
+.meta h3{font:600 15px/1.25 "Plus Jakarta Sans",sans-serif}
+.meta small{display:block;color:#ffd6e0;font-size:13px;margin-top:2px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.mrow b{font:700 26px/1 "Cormorant Garamond",serif;color:#fff}
+.plus{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#c92f53;font-weight:700;font-size:13px}
+.plus.in{background:#e8476a;color:#fff}
+.alt{background:var(--blush)}
+.revcard{margin:0;background:#f3ebe4;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.revcard img{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:block}
+.revcard figcaption{font-size:13px;color:#7a5f66;display:flex;align-items:center;gap:6px}
+.revcard figcaption::before{content:"";width:9px;height:9px;border-radius:50%;background:#25d366}
+.stars{color:#e8476a;font-size:16px;letter-spacing:2px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="rowhead"><div><h2>New in</h2><p>Fresh pieces. Tap a dress to see more.</p></div><a class="see" href="#shop">See all</a></div>
+    <div class="rail" id="rNew"></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <div class="rowhead"><div><h2>Under ₦5,000</h2><p>Big style, small price.</p></div><a class="see" href="#shop" data-under>See all</a></div>
+    <div class="rail" id="rSteal"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="rowhead"><div><h2>Happy buyers</h2><p>Real WhatsApp messages. Names hidden.</p></div><a class="see" href="#reviews">See all</a></div>
+    <div class="rail" id="rRev"></div>
+  </div>
+</section>
+<style>
+.how{background:linear-gradient(135deg,#f06b8a,#d9304f);color:#fff}
+.how h2{font-size:clamp(32px,4vw,48px);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:rgba(255,255,255,.14);border-radius:20px;padding:20px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#d9304f;font-size:16px;margin-bottom:10px}
+.step h3{font-size:24px;margin-bottom:4px}
+.step p{margin:0;color:#ffe4ea;font-size:15px}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>How to order</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Add to cart</h3><p>Watch the video, check the size and length, then add it to your cart.</p></div>
+      <div class="step"><b>2</b><h3>Fill your details</h3><p>Your name, phone number and address. Or choose pickup.</p></div>
+      <div class="step"><b>3</b><h3>We confirm with you</h3><p>Your order goes straight to Bellibone Wears, and she reaches you on WhatsApp to confirm payment.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= SHOP ================= -->
+<main data-page="shop">
+<style>
+.phead{background:var(--blush);padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(20px,3vw,32px)}
+.phead h1{font-size:clamp(40px,5vw,60px)}
+.phead p{margin:6px 0 0;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.sort{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.grid .meta{padding:10px}.grid .meta h3{font-size:13px}.grid .xtra{display:none}.grid .mrow b{font-size:21px}.grid .plus{padding:0 11px;min-height:36px}.grid .flip{min-height:28px;padding:0 9px}}
+.none{color:var(--mut);padding:30px 0}
+</style>
+<div class="phead"><div class="wrap"><h1>Shop all dresses</h1><p id="shopNote">All dresses in stock.</p></div></div>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="tools">
+      <div class="chips" id="sizes" role="group" aria-label="Filter by size"></div>
+      <div class="chips" id="prices" role="group" aria-label="Filter by price"></div>
+      <select class="sort" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= REVIEWS ================= -->
+<main data-page="reviews">
+<style>
+.masonry{columns:3 280px;column-gap:16px}
+.masonry .revcard{break-inside:avoid;margin-bottom:16px}
+.rsum{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:14px}
+.rsum b{font:700 44px/1 "Cormorant Garamond",serif;color:var(--rosed)}
+</style>
+<div class="phead"><div class="wrap"><h1>What buyers say</h1><p>Real messages from Bellibone Wears' WhatsApp. Names are hidden to protect our customers.</p><div class="rsum"><div><b id="revN">7</b> messages shown</div><div class="stars" aria-hidden="true">★★★★★</div></div></div></div>
+<section class="band"><div class="wrap"><div class="masonry" id="revAll"></div></div></section>
+</main>
+
+<!-- ================= CART ================= -->
+<main data-page="cart">
+<style>
+.cartgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.cartgrid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,26px)}
+.panel h2{font-size:30px;margin-bottom:10px}
+.li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li img{width:70px;height:94px;object-fit:cover;border-radius:12px}
+.li small{display:block;color:var(--mut);font-size:13px}
+.li .pr{font:700 22px/1 "Cormorant Garamond",serif;color:var(--rosed);margin-top:4px}
+.rm{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
+.empty{text-align:center;color:var(--mut);padding:36px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:17px;margin:4px 0}
+.tot b{font:700 30px/1 "Cormorant Garamond",serif;color:var(--rosed)}
+.note{font-size:13px;color:var(--mut)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form input,form textarea,form select{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
+.opts input{min-height:0;width:18px;height:18px;accent-color:#e8476a}
+.send{width:100%}
+.done{text-align:center;padding:10px 0}
+.done h2{color:var(--rosed);margin:12px 0}
+.box{background:var(--blush);border-radius:14px;padding:14px;text-align:left;font-size:14px;margin:16px 0;display:grid;gap:4px}
+</style>
+<div class="phead"><div class="wrap"><h1>Your cart</h1><p id="cartNote">Review your dresses and fill your details.</p></div></div>
+<section class="band">
+  <div class="wrap" id="cartWrap">
+    <div class="cartgrid" id="cartGrid">
+      <div class="panel"><h2>Items</h2><div id="lines"></div><div id="totBox"><div class="tot" style="border-top:1px solid var(--line);padding-top:14px;margin-top:6px"><span>Subtotal</span><b id="sub">₦0</b></div><p class="note">Delivery fee is confirmed with you on WhatsApp, based on your location.</p></div></div>
+      <div class="panel" id="checkout">
+        <h2>Delivery details</h2>
+        <form id="form">
+          <label>Full name<input id="fName" required autocomplete="name"></label>
+          <label>Phone (WhatsApp)<input id="fPhone" type="tel" required autocomplete="tel"></label>
+          <label>Email (optional)<input id="fEmail" type="email" autocomplete="email"></label>
+          <div class="opts" role="radiogroup" aria-label="Delivery or pickup">
+            <label><input type="radio" name="how" id="oDel" value="Delivery" checked> Delivery</label>
+            <label><input type="radio" name="how" id="oPick" value="Pickup"> Pickup</label>
+          </div>
+          <label>State<select id="fState"><option>Lagos</option><option>Anambra</option><option>Abuja (FCT)</option><option>Rivers</option><option>Enugu</option><option>Delta</option><option>Oyo</option><option>Other</option></select></label>
+          <label id="addrWrap">Delivery address<textarea id="fAddr" rows="2" autocomplete="street-address"></textarea></label>
+          <label>Note for the seller (optional)<textarea id="fNote" rows="2"></textarea></label>
+          <button class="btn rose send" type="submit">Place order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= ACCOUNT ================= -->
+<main data-page="account">
+<style>
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:860px){.acc{grid-template-columns:1fr}}
+.hi{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f7a8bc,#e8476a);color:#fff;display:grid;place-items:center;font:700 26px/1 "Cormorant Garamond",serif;flex:none}
+.order{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.order .st{display:inline-block;background:var(--blush);color:var(--rosed);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.order p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.alist{display:grid;gap:8px}
+.alist a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--blush);text-decoration:none;font-weight:600;min-height:52px}
+.alist a::after{content:"→";color:var(--rosed)}
+</style>
+<div class="phead"><div class="wrap"><h1>My account</h1><p>Your details and orders in one place.</p></div></div>
+<section class="band">
+  <div class="wrap acc">
+    <div class="panel">
+      <div class="hi"><div class="av" id="avL">B</div><div><h2 style="font-size:28px" id="hiName">Welcome, queen</h2><span class="note">Your details fill in at checkout automatically.</span></div></div>
+      <form id="pf">
+        <label>Name<input id="pName" autocomplete="name"></label>
+        <label>Phone (WhatsApp)<input id="pPhone" type="tel" autocomplete="tel"></label>
+        <label>Delivery address<textarea id="pAddr" rows="2" autocomplete="street-address"></textarea></label>
+        <button class="btn rose" type="submit">Save my details</button>
+      </form>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:16px"><h2>My orders</h2><div id="orders"></div></div>
+      <div class="alist"><a href="#shop">Continue shopping</a><a href="https://wa.me/2347087812850">Chat with us on WhatsApp</a><a href="#reviews">Read reviews</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#3a1420;color:#f6d6df}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:26px}
+footer h3{font-size:28px;color:#ffb3c4;margin-bottom:8px}
+footer h4{color:#fff;margin:0 0 8px;font-size:15px}
+footer p{margin:0 0 6px;font-size:15px}
+footer a{color:#ffc9d5}
+.copy{border-top:1px solid #5a2433;margin-top:26px;padding-top:14px;font-size:13px;color:#c79aa6}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div><h3>Bellibone Wears</h3><p>Pretty dresses at fair prices. Order online, then get it delivered or pick it up.</p></div>
+    <div><h4>Orders &amp; enquiries</h4><p>WhatsApp: <a href="https://wa.me/2347087812850">0708 781 2850</a></p></div>
+    <div><h4>Follow us</h4><p>Instagram / TikTok: @bellibone_wears</p><p>Backup page: @bellibonewears_backup</p></div>
+  </div>
+  <div class="wrap copy">© Bellibone Wears · Website by UPO Designs</div>
+</footer>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:12px;font-weight:600;color:var(--mut);min-height:52px;padding-top:4px;position:relative}
+.tabs svg{width:23px;height:23px}
+.tabs a[aria-current=page]{color:var(--rose)}
+.tabs .badge{top:0;right:calc(50% - 22px)}
+@media(min-width:900px){.tabs{display:none}}
+.shade{position:fixed;inset:0;background:rgba(58,20,32,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.on{opacity:1;pointer-events:auto}
+#menu{position:fixed;top:0;left:0;height:100%;width:min(330px,86vw);background:var(--card);z-index:50;transform:translateX(-100%);transition:transform .3s;padding:18px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#menu.on{transform:none}
+#menu .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#menu .mh b{font:700 26px/1 "Cormorant Garamond",serif;color:var(--rosed)}
+#menu a.mi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;font-weight:600;min-height:50px}
+#menu a.mi svg{width:22px;height:22px;color:var(--rose)}
+#menu a.mi[aria-current=page]{background:var(--blush);color:var(--rosed)}
+#menu .mf{margin-top:auto;background:var(--blush);border-radius:16px;padding:14px;font-size:14px}
+#menu .mf a{color:var(--rosed);font-weight:700}
+#pd{position:fixed;z-index:50;left:50%;top:50%;width:min(900px,94vw);max-height:92vh;border-radius:26px;overflow:hidden;background:var(--card);transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .25s;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+#pd.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.pv{position:relative;background:#3a1420;aspect-ratio:9/16;max-height:92vh}
+.pv video{width:100%;height:100%;object-fit:cover;display:block}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#3a1420;font-size:24px}
+.views{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:999px;padding:4px}
+.views button{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:none;color:#fff;font-weight:600;font-size:14px}
+.views button[aria-pressed=true]{background:#fff;color:#c92f53}
+.pi{padding:clamp(20px,3vw,34px);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.pi .c{font-size:13px;font-weight:700;color:var(--rosed)}
+.pi h2{font-size:clamp(32px,3.6vw,42px)}
+.pi .pr{font:700 38px/1 "Cormorant Garamond",serif;color:var(--rose)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.specs div{background:var(--blush);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.specs b{display:block;font-size:15px;color:var(--ink)}
+.one{font-size:14px;color:var(--mut);margin:0}
+#pdAdd{margin-top:auto}
+@media(max-width:680px){#pd{top:auto;bottom:0;left:0;width:100%;max-height:94vh;border-radius:26px 26px 0 0;grid-template-columns:1fr;overflow-y:auto;transform:translateY(100%);opacity:1}#pd.on{transform:none}.pv{aspect-ratio:4/5}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,160px);background:#3a1420;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;transition:transform .3s;font-size:14px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+@media(min-width:900px){.toast{bottom:24px}}
+</style>
+<nav class="tabs" aria-label="Bottom">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3l3 2 3-2 4 3-2 4h-2v11H9V10H7L5 6z"/></svg>Shop</a>
+  <a href="#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart<span class="badge" id="count2">0</span></a>
+  <a href="#reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg>Reviews</a>
+  <a href="#account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav>
+<div class="shade" id="shade"></div>
+<aside id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="mh"><b>Bellibone Wears</b><button class="ib" id="menuX" aria-label="Close menu">×</button></div>
+  <a class="mi" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="mi" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3l3 2 3-2 4 3-2 4h-2v11H9V10H7L5 6z"/></svg>Shop all dresses</a>
+  <a class="mi" href="#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart</a>
+  <a class="mi" href="#reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg>Reviews</a>
+  <a class="mi" href="#account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>My account</a>
+  <div class="mf">Questions? Chat on WhatsApp:<br><a href="https://wa.me/2347087812850">0708 781 2850</a><br><span class="note">IG / TikTok: @bellibone_wears</span></div>
+</aside>
+<div id="pd" role="dialog" aria-modal="true" aria-label="Dress details">
+  <div class="pv"><video id="pdVid" muted loop playsinline autoplay></video><div class="views" id="views"></div><button class="x" id="pdX" aria-label="Close">×</button></div>
+  <div class="pi">
+    <span class="c" id="pdC"></span>
+    <h2 id="pdT"></h2>
+    <div class="pr" id="pdP"></div>
+    <div class="specs"><div>Size<b id="pdS"></b></div><div>Length<b id="pdL"></b></div><div>Fabric<b id="pdF"></b></div><div>Pieces<b>1 available</b></div></div>
+    <p class="one" id="pdD"></p>
+    <button class="btn rose" id="pdAdd">Add to cart</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+["D101","Neon Green Bodycon Dress","Beautiful Dress","12","41\"","Stretchy",5000,["1002268850","1002268852"]],
+["D102","Shein Mesh Maxi Dress","Beautiful Shein Mesh Dress","12/14","60\"","Stretchy",10000,["1002268859"],1],
+["D103","Paisley Silk Dress","Beautiful Silk Dress","8","39\"","Not stretchy",5000,["1002268863","1002268867"]],
+["D104","Floral Off-Shoulder Dress","Beautiful Dress","8","36\"","Stretchy",6000,["1002268871"]],
+["D105","Black Shein Lace Maxi","Beautiful Shein Lace Dress","8 (10 can wear)","56\"","Stretchy",6000,["1002268875","1002268879"]],
+["D106","Olive Leaf Print Dress","Beautiful Dress","12","50\"","Stretchy",3000,["1002268883"]],
+["D107","Geometric Wrap Dress","Beautiful Dress","16 (14 can wear)","40\"","Stretchy",10000,["1002268887"]],
+["D108","Black Side-Slit Dress","Beautiful Dress with side slit","12–16","60\"","Stretchy",6000,["1002268891"]],
+["D109","Black Polo Shein Dress","Beautiful Shein Dress","10","35\"","Stretchy",7000,["1002268895","1002268909"]],
+["D110","Black Sparkle-Sleeve Dress","Beautiful Dress","14","40\"","Stretchy",7000,["1002268911"]],
+["D111","Blush Halter Dress","Beautiful Dress","8","39\"","Stretchy",7000,["1002268912"]],
+["D112","Polka Dot Tiered Dress","Beautiful Tiered Dress","12–14","47\"","Stretchy",8500,["1002268916"]],
+["D113","Polka Dot Red-Waist Dress","Beautiful Dress","16","50\"","Stretchy waist",8500,["1002268920"]],
+["D114","Purple Floral Shein Dress","Beautiful SHEIN Dress","12–14","40\"","Stretchy",4000,["1002268924"]],
+["D115","Nude Sleeved Maxi","Beautiful Dress","16/18","49\"","Stretchy",2000,["1002268936"]],
+["D116","Cobalt Blue Zara Dress","Beautiful Zara Dress","8","50\"","Stretchy",8500,["1002268940"]],
+["D117","Black Cowl Neck Dress","Beautiful Dress","8","38\"","Stretchy",6000,["1002268944"]],
+["D118","Red Lace Skater Dress","Beautiful Dress","8","39\"","Not stretchy",6000,["1002268948"]],
+["D119","Blue Floral Midi Dress","Beautiful Dress","18","50\"","Not stretchy",8500,["1002268952"]],
+["D120","Bold Print Mini Dress","Beautiful Dress","14","37\"","Stretchy",3000,["1002268956"]],
+["D121","Navy Rose Maxi Dress","Beautiful Dress","18/20","60\"","Stretchy",5000,["1002268975"]],
+["D131","Hot Pink Silk Slit Dress","Beautiful Silk Dress","6/8","53\"","Not stretchy",4000,["1002268928","1002268932"]]
+].map(([code,t,desc,size,len,fab,price,v,backOnly],i)=>({code,t,desc,size,len,fab,price,v,backOnly,i,nums:(size.match(/\d+/g)||[]).map(Number)}));
+const REV=[4,2,6,7,5,3,1];
+const $=i=>document.getElementById(i);
+const N=v=>"₦"+v.toLocaleString("en-NG");
+const by=c=>P.find(p=>p.code===c);
+const PAGES=["home","shop","reviews","cart","account"];
+let cart=[],orders=[],prof={},sizeF=0,priceF=0,cur=null;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem("bw_"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("bw_"+k,JSON.stringify(v))}catch{}}};
+
+const minP=Math.min(...P.map(p=>p.price));
+document.querySelectorAll(".stN").forEach(e=>e.textContent=P.length);
+document.querySelectorAll(".stP").forEach(e=>e.textContent=N(minP));
+const mqI=["Order online or on WhatsApp","Delivery or pickup","Sizes 6 to 20","Dresses from "+N(minP),"Watch every dress move"];
+$("mq").innerHTML=Array(4).fill(mqI).flat().map(s=>`<span>${s}</span>`).join('');
+
+const card=p=>`<article class="card" data-c="${p.code}" tabindex="0" aria-label="${p.t}, ${N(p.price)}"><video muted loop playsinline preload="none" poster="media/${p.v[0]}.webp" data-src="media/${p.v[0]}.mp4"></video><span class="code">${p.code}</span>${p.v.length>1?'<button class="flip" data-flip>⇄ Back</button>':p.backOnly?'<span class="flip">Back view</span>':''}<div class="meta"><h3>${p.t}</h3><small>Size ${p.size}<span class="xtra"> · ${p.len}</span></small><div class="mrow"><b>${N(p.price)}</b><button class="plus" data-add>Add +</button></div></div></article>`;
+const rev=i=>`<figure class="revcard"><div class="stars" aria-hidden="true">★★★★★</div><img src="rev/r${i}.webp" alt="WhatsApp message from a Bellibone Wears customer" loading="lazy"><figcaption>WhatsApp message from a buyer</figcaption></figure>`;
+
+$("rNew").innerHTML=[...P].reverse().slice(0,8).map(card).join('');
+$("rSteal").innerHTML=P.filter(p=>p.price<=5000).sort((a,b)=>a.price-b.price).map(card).join('');
+$("rRev").innerHTML=REV.slice(0,5).map(rev).join('');
+$("revAll").innerHTML=REV.map(rev).join('');$("revN").textContent=REV.length;
+
+const SIZES=[["All sizes"],["6 – 8",6,8],["10 – 12",10,12],["14 – 16",14,16],["18 – 20",18,20]];
+const PRICES=[["Any price"],["Under ₦5,000",0,5000],["₦6,000 – ₦8,500",5001,8500],["₦10,000",8501,99999]];
+const drawShop=()=>{
+  $("sizes").innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===sizeF}">${s[0]}</button>`).join('');
+  $("prices").innerHTML=PRICES.map((s,i)=>`<button data-p="${i}" aria-pressed="${i===priceF}">${s[0]}</button>`).join('');
+  const S=SIZES[sizeF],Pr=PRICES[priceF],o=$("sort").value;
+  let L=P.filter(p=>(!S[1]||p.nums.some(n=>n>=S[1]&&n<=S[2]))&&(!Pr[2]||p.price>=Pr[1]&&p.price<=Pr[2]));
+  L.sort((a,b)=>o==="lo"?a.price-b.price:o==="hi"?b.price-a.price:b.i-a.i);
+  $("grid").innerHTML=L.length?L.map(card).join(''):'<p class="none">No dresses match. Try another size or price.</p>';
+  $("shopNote").textContent=`${L.length} of ${P.length} dresses shown.`;
+  sync();watch();
+};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+const watch=()=>document.querySelectorAll(".card video").forEach(v=>{if(!v.dataset.w){v.dataset.w=1;io.observe(v)}});
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)};
+const sync=()=>{
+  document.querySelectorAll(".card").forEach(c=>{const b=c.querySelector("[data-add]"),i=cart.includes(c.dataset.c);b.classList.toggle("in",i);b.textContent=i?"In cart ✓":"Add +"});
+  $("count").textContent=$("count2").textContent=cart.length;
+  if(cur){const i=cart.includes(cur.code);$("pdAdd").textContent=i?"In your cart ✓ — go to cart":"Add to cart · "+N(cur.price)}
+};
+const add=c=>{if(cart.includes(c)){toast("Already in your cart");return}cart.push(c);ls.set("cart",cart);drawCart();sync();toast(by(c).t+" added");const b=$("count");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")};
+
+const shade=$("shade");
+const closeAll=()=>{$("menu").classList.remove("on");$("menu").setAttribute("aria-hidden","true");$("pd").classList.remove("on");shade.classList.remove("on");$("pdVid").pause();cur=null};
+const openMenu=()=>{$("menu").classList.add("on");$("menu").setAttribute("aria-hidden","false");shade.classList.add("on")};
+const setView=i=>{const v=$("pdVid");v.poster=`media/${cur.v[i]}.webp`;v.src=`media/${cur.v[i]}.mp4`;v.play().catch(()=>{});$("views").innerHTML=cur.v.length>1?["Front","Back"].map((l,j)=>`<button data-v="${j}" aria-pressed="${j===i}">${l}</button>`).join(''):''};
+const openPd=c=>{cur=by(c);$("pdC").textContent=cur.code+(cur.backOnly?" · back view shown":"");$("pdT").textContent=cur.t;$("pdP").textContent=N(cur.price);$("pdS").textContent=cur.size;$("pdL").textContent=cur.len;$("pdF").textContent=cur.fab;$("pdD").textContent=`${cur.desc}. Only one piece, so it's first come, first served.`;setView(0);sync();$("pd").classList.add("on");shade.classList.add("on")};
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".card");
+  if(e.target.closest("[data-under]")){priceF=1}
+  if(!c)return;
+  if(e.target.closest("[data-add]")){add(c.dataset.c);return}
+  if(e.target.closest("[data-flip]")){const p=by(c.dataset.c),v=c.querySelector("video"),k=v.dataset.k==1?0:1,b=e.target.closest("[data-flip]");v.dataset.k=k;b.textContent=k?"⇄ Front":"⇄ Back";v.poster=`media/${p.v[k]}.webp`;v.src=`media/${p.v[k]}.mp4`;v.play().catch(()=>{});return}
+  openPd(c.dataset.c);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.classList?.contains("card"))openPd(e.target.dataset.c)});
+$("views").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(+b.dataset.v)});
+$("pdAdd").onclick=()=>{if(cart.includes(cur.code)){closeAll();location.hash="cart"}else add(cur.code)};
+$("pdX").onclick=closeAll;$("menuX").onclick=closeAll;shade.onclick=closeAll;$("menuBtn").onclick=openMenu;
+$("sizes").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sizeF=+b.dataset.s;drawShop()}});
+$("prices").addEventListener("click",e=>{const b=e.target.closest("button");if(b){priceF=+b.dataset.p;drawShop()}});
+$("sort").onchange=drawShop;
+
+const drawCart=()=>{
+  $("lines").innerHTML=cart.length?cart.map(c=>{const p=by(c);return `<div class="li"><img src="media/${p.v[0]}.webp" alt=""><div><b>${p.t}</b><small>${p.code} · Size ${p.size} · ${p.len}</small><div class="pr">${N(p.price)}</div></div><button class="rm" data-rm="${c}">Remove</button></div>`}).join(''):'<div class="empty">Your cart is empty.<br><br><a class="btn rose" href="#shop">Shop dresses</a></div>';
+  $("sub").textContent=N(cart.reduce((a,c)=>a+by(c).price,0));
+  $("totBox").style.display=$("checkout").style.display=cart.length?"":"none";
+  $("cartNote").textContent=cart.length?`${cart.length} dress${cart.length>1?"es":""} in your cart.`:"Nothing here yet.";
+  window.claude?.hot?.snapshot?.(()=>({cart}));
+};
+$("lines").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart=cart.filter(c=>c!==b.dataset.rm);ls.set("cart",cart);drawCart();sync()});
+const togAddr=()=>{const d=$("oDel").checked;$("addrWrap").style.display=d?"":"none";$("fAddr").required=d};
+$("oDel").onchange=$("oPick").onchange=togAddr;
+
+const fillCheckout=()=>{if(prof.name&&!$("fName").value)$("fName").value=prof.name;if(prof.phone&&!$("fPhone").value)$("fPhone").value=prof.phone;if(prof.addr&&!$("fAddr").value)$("fAddr").value=prof.addr};
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const how=$("oDel").checked?"Delivery":"Pickup",no="BW-"+String(Date.now()).slice(-5),items=cart.map(c=>c+" "+by(c).t),sub=$("sub").textContent,d=new Date();
+  orders.unshift({no,items,sub,how,date:d.toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"})});ls.set("orders",orders);
+  if(!prof.name){prof={name:$("fName").value,phone:$("fPhone").value,addr:$("fAddr").value};ls.set("prof",prof)}
+  const w=document.createElement("div");w.className="panel done";
+  w.innerHTML=`<svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8476a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Order received</h2><p class="note">On the live site, this order lands in Bellibone Wears' email right away, and she confirms with you on WhatsApp.</p><div class="box"></div><p class="note">Demo only: nothing was actually sent.</p><div class="cta" style="justify-content:center"><a class="btn rose" href="#shop">Keep shopping</a><a class="btn line" href="#account">See my orders</a></div>`;
+  const box=w.querySelector(".box");
+  [["Order",no],["Name",$("fName").value],["Phone",$("fPhone").value],["Option",how],["State",$("fState").value],how==="Delivery"?["Address",$("fAddr").value]:null,["Items",items.join(", ")],["Subtotal",sub]].filter(Boolean).forEach(([k,v])=>{const r=document.createElement("div"),s=document.createElement("b");s.textContent=k+": ";r.append(s,v);box.append(r)});
+  cart=[];ls.set("cart",cart);$("form").reset();togAddr();drawCart();sync();drawAcc();
+  $("cartGrid").style.display="none";$("cartWrap").prepend(w);$("cartNote").textContent="Thank you for your order!";
+  scrollTo(0,0);
+});
+const clearDone=()=>{const d=document.querySelector("#cartWrap>.done");if(d){d.remove();$("cartGrid").style.display=""}};
+
+const drawAcc=()=>{
+  $("pName").value=prof.name||"";$("pPhone").value=prof.phone||"";$("pAddr").value=prof.addr||"";
+  $("hiName").textContent=prof.name?"Hi, "+prof.name.split(" ")[0]:"Welcome, queen";
+  $("avL").textContent=(prof.name||"B").trim()[0].toUpperCase();
+  const o=$("orders");o.textContent="";
+  if(!orders.length){o.innerHTML='<p class="note">No orders yet. Your orders will show here after checkout.</p>';return}
+  orders.forEach(x=>{const d=document.createElement("div");d.className="order";const h=document.createElement("div");h.innerHTML='<span class="st">Awaiting confirmation</span>';const b=document.createElement("b");b.textContent=` ${x.no} · ${x.sub}`;h.append(b);const p=document.createElement("p");p.textContent=`${x.date} · ${x.how} · ${x.items.join(", ")}`;d.append(h,p);o.append(d)});
+};
+$("pf").addEventListener("submit",e=>{e.preventDefault();prof={name:$("pName").value.trim(),phone:$("pPhone").value.trim(),addr:$("pAddr").value.trim()};ls.set("prof",prof);drawAcc();toast("Details saved")});
+
+const route=()=>{
+  let h=location.hash.slice(1);if(!PAGES.includes(h))h="home";
+  closeAll();
+  document.querySelectorAll("[data-page]").forEach(m=>m.classList.toggle("on",m.dataset.page===h));
+  document.querySelectorAll(".links a,.tabs a,#menu a.mi").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(h==="shop")drawShop();
+  if(h==="cart"){clearDone();drawCart();fillCheckout()}
+  if(h==="account")drawAcc();
+  const hv=$("heroVid");h==="home"?hv.play().catch(()=>{}):hv.pause();
+  scrollTo(0,0);
+};
+addEventListener("hashchange",route);
+
+const start=d=>{
+  cart=(Array.isArray(d?.cart)?d.cart:ls.get("cart",[])).filter(by);orders=ls.get("orders",[]);prof=ls.get("prof",{});
+  togAddr();drawCart();route();watch();sync();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
